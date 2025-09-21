@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feliz día de la primavera 🌼</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #fff9e6;
+      --bg2: #fff2c2;
+      --accent: #f2b705; /* amarillo cálido */
+      --pink: #d6336c;
+      --text: #2b2b2b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(circle at 10% 10%, #fffdf4 0%, var(--bg1) 25%, var(--bg2) 100%);
+      color:var(--text);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    /* Contenedor principal */
+    .card{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,250,240,0.85));
+      border-radius:18px;
+      padding:36px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      position:relative;
+      z-index:2;
+      text-align:center;
+      overflow:visible;
+    }
+
+    h1{
+      margin:0 0 8px 0;
+      font-family: "Pacifico", cursive;
+      font-size:48px;
+      color:var(--accent);
+      letter-spacing:1px;
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      font-size:18px;
+      color:#444;
+    }
+
+    /* Corazón grande interactivo */
+    .big-heart{
+      font-size:84px;
+      display:inline-block;
+      cursor:pointer;
+      user-select:none;
+      transform-origin:center;
+      transition:transform .12s ease;
+      filter: drop-shadow(0 6px 10px rgba(246,164,71,0.15));
+    }
+    .big-heart:active{ transform: scale(0.95); }
+
+    @keyframes heartbeat {
+      0%{ transform: scale(1); }
+      25%{ transform: scale(1.18); }
+      40%{ transform: scale(0.95); }
+      60%{ transform: scale(1.08); }
+      100%{ transform: scale(1); }
+    }
+    .big-heart.pulse{ animation: heartbeat 1s infinite; }
+
+    /* Carrusel de mensajes */
+    .messages{
+      margin-top:18px;
+      min-height:46px;
+      font-size:20px;
+      color:#b34d00;
+      font-weight:600;
+      letter-spacing:0.2px;
+    }
+    .messages .msg{
+      opacity:0;
+      transform: translateY(8px);
+      transition: all .6s cubic-bezier(.2,.9,.3,1);
+      position:absolute;
+      left:0; right:0;
+    }
+    .messages .msg.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Flores amarillas decorativas */
+    .flowers-row{
+      margin-top:28px;
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .flower{
+      font-size:36px;
+      transform-origin:center;
+      animation: spinSlow 8s linear infinite;
+    }
+    .flower.alt{ animation-duration:6.5s; transform: translateY(4px); }
+    @keyframes spinSlow { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+    footer.note{
+      margin-top:28px;
+      color:#6b6b6b;
+      font-size:14px;
+    }
+
+    /* Corazones pequeños flotando por toda la pantalla */
+    .floating-heart{
+      position:fixed;
+      pointer-events:none;
+      font-size:14px;
+      opacity:0.9;
+      animation: floatUp linear infinite;
+      z-index:1;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));
+    }
+    @keyframes floatUp {
+      0%{ transform: translateY(0) translateX(0) scale(1); opacity:0.95 }
+      50%{ opacity:0.8 }
+      100%{ transform: translateY(-120vh) translateX(30px) scale(1.1); opacity:0 }
+    }
+
+    /* Emoji que regala flores moviéndose */
+    .giver{
+      position:fixed;
+      bottom:8%;
+      left:-12%;
+      z-index:3;
+      font-size:46px;
+      transform-origin:center;
+      animation: slideAcross 12s linear infinite;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.12));
+    }
+    @keyframes slideAcross {
+      0% { left:-18%; transform: translateY(0) rotate(0deg) scale(1); }
+      20% { left:10%; transform: translateY(-6px) rotate(-8deg) scale(1.05); }
+      40% { left:40%; transform: translateY(6px) rotate(6deg) scale(1.05); }
+      60% { left:70%; transform: translateY(-4px) rotate(-4deg) scale(1.02); }
+      80% { left:95%; transform: translateY(0) rotate(0deg) scale(1); }
+      100% { left:110%; transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width:600px){
+      h1{ font-size:32px }
+      .big-heart{ font-size:64px }
+      .flower{ font-size:28px }
+      .giver{ font-size:36px }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">🌼 Feliz Día de la Primavera 🌼</h1>
+    <p class="lead">En esta estación tan hermosa quiero recordarte lo especial que sos para mí 💕</p>
+	<p>Así como las flores amarillas iluminan los días, vos iluminas mi vida 🌟</p> 
+
+    <!-- Corazón grande: al tocarlo aparece el mensaje -->
+    <div>
+      <span id="heart" class="big-heart pulse" role="button" aria-pressed="false" title="Tocame ❤️">❤️</span>
+    </div>
+
+    <!-- Mensajes rotativos -->
+    <div style="position:relative; height:56px; margin-top:14px;">
+      <div class="messages" id="messages" aria-live="polite">
+        <!-- Mensajes serán inyectados por JS -->
+      </div>
+    </div>
+
+    <!-- Flores amarillas decorativas -->
+    <div class="flowers-row" aria-hidden="true">
+      <div class="flower">🌼</div>
+      <div class="flower alt">🌻</div>
+      <div class="flower">🌼</div>
+      <div class="flower alt">🌻</div>
+      <div class="flower">🌼</div>
+    </div>
+
+    <footer class="note">Que esta primavera te cubra de sonrisas, colores y abrazos. 💛</footer>
+  </div>
+
+  <!-- Emoji que regala flores en movimiento -->
+  <div class="giver" aria-hidden="true">🤗💐</div>
+
+  <!-- Contenedor para corazones flotantes (creado por JS) -->
+  <div id="float-container" aria-hidden="true"></div>
+
+  <script>
+    // Mensajes que aparecerán (el usuario dijo que los mensajes estaban bien; mantuve ese estilo y agregué más)
+    const mensajes = [
+      "Eres mi estación favorita 🌞",
+      "Cada flor me recuerda a tu sonrisa 🌼",
+      "Que tu día esté lleno de sol y risas 🌻",
+      "Te abrazo con el corazón ❤️",
+      "Gracias por iluminar mi vida con tu amor sincero 💛"
+    ];
+
+    // Carrusel simple: inyecta y rota mensajes
+    const messagesEl = document.getElementById('messages');
+    let mi = 0;
+    function showMsg(i){
+      messagesEl.innerHTML = '';
+      const node = document.createElement('div');
+      node.className = 'msg show';
+      node.textContent = mensajes[i];
+      messagesEl.appendChild(node);
+    }
+    showMsg(mi);
+    setInterval(()=>{
+      mi = (mi + 1) % mensajes.length;
+      showMsg(mi);
+    }, 3800);
+
+    // Corazón grande: al tocarlo aparece el mensaje "Te amo mucho"
+    const heart = document.getElementById('heart');
+    heart.addEventListener('click', () => {
+      // pequeño efecto visual
+      heart.classList.remove('pulse');
+      heart.style.transform = 'scale(1.12)';
+      setTimeout(()=> heart.style.transform = '', 250);
+      setTimeout(()=> heart.classList.add('pulse'), 350);
+
+      // Mensaje amoroso
+      // Usamos un modal ligero hecho con alert para asegurar compatibilidad y simplicidad:
+      alert("Te amo mucho con todo mi corazon 💛🌼");
+    });
+
+    // Crear corazones flotantes al azar
+    const floatContainer = document.getElementById('float-container');
+    const heartChars = ['💛','❤️','💓','💞'];
+    function spawnFloatingHeart(){
+      const el = document.createElement('div');
+      el.className = 'floating-heart';
+      el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      // posición inicial aleatoria en X
+      const startX = Math.random() * window.innerWidth;
+      el.style.left = startX + 'px';
+      // tamaño aleatorio
+      const size = 10 + Math.random() * 18;
+      el.style.fontSize = size + 'px';
+      // duración aleatoria
+      const dur = 8 + Math.random() * 8;
+      el.style.animationDuration = dur + 's';
+      // variación horizontal
+      el.style.transform = `translateX(${(Math.random()-0.5)*40}px)`;
+      document.body.appendChild(el);
+      // Limpiar después
+      setTimeout(()=> el.remove(), (dur*1000)+500);
+    }
+    // Generar varios corazones lentamente
+    setInterval(spawnFloatingHeart, 450);
+
+    // Responsivo: menos corazones en pantallas pequeñas
+    if(window.innerWidth < 520){
+      // Reducir frecuencia
+      clearInterval();
+      setInterval(spawnFloatingHeart, 900);
+    }
+
+    // Accesibilidad: permitir tecla Enter/Space para activar el corazón
+    heart.setAttribute('tabindex','0');
+    heart.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        heart.click();
+      }
+    });
+
+    // Pequeña mejora: si el usuario hace doble click en el título, mostramos un mensaje extra
+    document.getElementById('title').addEventListener('dblclick', ()=>{
+      alert("Hoy es tu día, y te merecés todo lo bonito 🌼💛");
+    });
+  </script>
+</body>
+</html>
+
